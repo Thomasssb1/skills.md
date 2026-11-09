@@ -1,0 +1,8 @@
+- Name branches using capitalized kebab case without a tag or slash prefix, e.g. `Test-Module-Alignment`.
+- Before opening a pull request, ensure the source branch follows the naming rule above. Rename automatically generated or nonconforming task branches before creating the PR.
+- I always prefer squash merging; use a squash merge whenever I ask you to merge.
+- When I ask to check out or switch a branch, do it in my main project checkout (my sandbox), not an agent worktree, unless I explicitly say otherwise. Before checking out a task branch, apply the branch naming rule above, renaming nonconforming task branches first.
+- For PR screenshots or videos, use `gh --attach` (e.g. `gh pr edit <number> --body-file <body.md> --attach <file>`). Keep files temporary or ignored; never commit them on any branch or use repository blob links unless I explicitly request Git tracking. Check the PR file list before creating or merging. If `--attach` is unavailable, update `gh` or report it. Docs: https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli.
+- Before adding custom machinery, check whether the library or framework already handles it.
+- Read existing schemas and package metadata directly; reuse shared logic instead of copying it or maintaining synchronized definitions.
+- Keep changes within the requested scope. Assume that requests to update something within a branch falls within the branch only scope unless told otherwise.
