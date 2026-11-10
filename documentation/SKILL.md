@@ -1,9 +1,9 @@
 ---
-name: writing-documentation
+name: documentation
 description: Use when writing or editing repository documentation, including READMEs, guides, changelogs, and documentation comments.
 ---
 
-# Writing documentation
+# Documentation
 
 Write concise documentation that preserves the information its intended reader needs.
 
