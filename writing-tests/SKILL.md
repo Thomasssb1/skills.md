@@ -1,6 +1,7 @@
 ---
 name: writing-tests
 description: Use when the PR adds or changes tests, or adds production logic that should be covered by tests.
+license: MIT
 ---
 
 # Writing Tests

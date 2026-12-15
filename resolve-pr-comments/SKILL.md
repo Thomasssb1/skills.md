@@ -1,6 +1,7 @@
 ---
 name: resolve-pr-comments
 description: Check GitHub PR comments, implement relevant fixes and resolve review threads on one PR, a stack or a set of open PRs. Use for requests like "check each PR", "address the review" or "fix the actionable findings" on existing PRs.
+license: MIT
 ---
 
 # Resolve PR comments
