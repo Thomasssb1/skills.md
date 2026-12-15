@@ -22,7 +22,8 @@ Track each point with its source and outcome. Look for findings in summaries wit
 ## Check relevance on the current head
 
 - Reproduce the claim or trace the failing path. Compare with the reviewed commit if the code moved. Check what the product supports before adopting a suggested fix.
-- Correct the underlying behavior and test the regression. A missing or ineffective test can be the entire finding. When practical, show the test fails before the fix or with the behavior removed. Check distinct paths called out by the review, such as the app and extension, or remote highlight and keyboard focus.
+- Fix the underlying issue and verify each distinct path the reviewer identified. A missing or ineffective test can be the entire finding.
+- When a review raises a testing concern or a fix changes behavior, use [$writing-tests](../writing-tests/SKILL.md) to assess existing coverage and add or revise tests as needed.
 - For visible changes, verify the affected screen sizes and interactions. Refresh PR screenshots if requested or required by the repository. Keep review media out of Git.
 - For duplicates, already-fixed issues and inapplicable suggestions, identify the covering change, test or constraint. Avoid unnecessary edits. Leave uncertain, partially fixed or blocked findings open and continue with the others.
 
