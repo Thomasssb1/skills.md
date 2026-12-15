@@ -36,5 +36,5 @@ Existing files, directories, and links are kept, so setup is safe to rerun. To r
 
 Original work in this repository is available under the [MIT License](LICENSE). Two imported skills retain their upstream licenses.
 
-- Anthropic's [frontend-design](https://github.com/anthropics/skills/blob/2235be7c60b551f5de82ade908fd3816455afcda/skills/frontend-design/SKILL.md) uses the [Apache License 2.0](frontend-design/LICENSE.txt).
-- Lauren Tan's [unslop](https://github.com/cursor/plugins/blob/bc697d0a5a163cec979e362b601e36f5616083fd/pstack/skills/unslop/SKILL.md) from pstack uses the [MIT License](unslop/LICENSE).
+- Anthropic's [frontend-design](https://github.com/anthropics/skills/blob/41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f/skills/frontend-design/SKILL.md) uses the [Apache License 2.0](frontend-design/LICENSE.txt).
+- Lauren Tan's [unslop](https://github.com/cursor/plugins/blob/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7/pstack/skills/unslop/SKILL.md) from pstack uses the [MIT License](unslop/LICENSE).
