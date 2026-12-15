@@ -1,0 +1,3 @@
+interface:
+  display_name: "Resolve PR comments"
+  short_description: "Check each PR, fix valid findings and resolve threads"
