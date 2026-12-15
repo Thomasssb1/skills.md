@@ -31,3 +31,10 @@ Setup links `AGENTS.md` into `CODEX_HOME` (default `~/.codex`) and each top-leve
 Windows uses directory junctions for skills, so adding them needs no administrator privileges once the `AGENTS.md` link exists. macOS and Linux use symlinks.
 
 Existing files, directories, and links are kept, so setup is safe to rerun. To replace an existing installation with a live link, move it aside first. If migrating skills from `~/.codex/skills`, move aside old copies of the same skills to avoid duplicates. Keep the linked checkout in place; avoid linking to a temporary worktree.
+
+## Licenses
+
+Original work in this repository is available under the [MIT License](LICENSE). Two imported skills retain their upstream licenses.
+
+- Anthropic's [frontend-design](https://github.com/anthropics/skills/blob/2235be7c60b551f5de82ade908fd3816455afcda/skills/frontend-design/SKILL.md) uses the [Apache License 2.0](frontend-design/LICENSE.txt).
+- Lauren Tan's [unslop](https://github.com/cursor/plugins/blob/bc697d0a5a163cec979e362b601e36f5616083fd/pstack/skills/unslop/SKILL.md) from pstack uses the [MIT License](unslop/LICENSE).
