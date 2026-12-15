@@ -1,6 +1,7 @@
 ---
 name: open-pr
 description: Prepare, commit, push, and open a pull request for the current task or branch when requested.
+license: MIT
 ---
 
 # Open a pull request

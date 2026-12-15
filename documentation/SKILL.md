@@ -1,6 +1,7 @@
 ---
 name: documentation
 description: Use when writing or editing repository documentation, including READMEs, guides, changelogs, and documentation comments.
+license: MIT
 ---
 
 # Documentation
