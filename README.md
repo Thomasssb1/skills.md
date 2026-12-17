@@ -1,47 +1,36 @@
 # Shared agent configuration
 
-Install the skills globally for Codex with the [skills CLI](https://github.com/vercel-labs/skills):
+## Skills
+
+| Skill | Purpose |
+| --- | --- |
+| [`$catch-up`](catch-up/SKILL.md) | Check the current thread, branch and linked PRs, then recommend the next step. |
+| [`$council`](council/SKILL.md) | Get three independent reviews. Use `$council 9` for a 9/10 target per reviewer or `$council stack` for a PR stack. |
+| [`$documentation`](documentation/SKILL.md) | Write or revise READMEs, guides, changelogs and code comments. |
+| [`$frontend-design`](frontend-design/SKILL.md) | Design or refine an interface's layout, typography and visual style. |
+| [`$open-pr`](open-pr/SKILL.md) | Commit and push the current changes, then open or update a pull request. |
+| [`$resolve-pr-comments`](resolve-pr-comments/SKILL.md) | Request or await Codex review, address feedback and resolve GitHub threads. |
+| [`$unslop`](unslop/SKILL.md) | Cut filler and formulaic phrasing while preserving the writer's voice. |
+| [`$writing-tests`](writing-tests/SKILL.md) | Check that tests prove the intended behavior and flag missing or redundant coverage. |
+
+## Installation
+
+Install all skills globally for Codex with the [skills CLI](https://github.com/vercel-labs/skills) (requires Node.js).
 
 ```sh
 npx skills@latest add Thomasssb1/skills.md --global --agent codex --skill '*'
 ```
 
-This uses the same installer offered by [mattpocock/skills](https://github.com/mattpocock/skills). It requires Node.js and installs a separate copy, so you don't need to keep a local checkout. Omit `--agent codex` to choose other agents, or replace `'*'` with a skill name to install just one.
+Replace `'*'` with a skill name to install just one. Run `npx skills@latest update --global` for updates or repeat the install command to pick up new skills.
 
-To update installed skills, run `npx skills@latest update --global`. Run the install command again to pick up newly added skills. This installs skills only; use the setup scripts below to link `AGENTS.md` too.
+### Link a local checkout instead
 
-## Link this checkout
+To keep the skills and [AGENTS.md](AGENTS.md) in sync with this repo, run setup from a permanent checkout.
 
-For skills that stay in sync as you edit or pull this repo, run setup from a permanent checkout:
+- On Windows, run `.\setup.ps1` in PowerShell. Use administrator privileges when creating the `AGENTS.md` link.
+- On macOS or Linux, run `bash ./setup.sh`.
 
-Windows (administrator PowerShell when creating the `AGENTS.md` link):
-
-```powershell
-.\setup.ps1
-```
-
-macOS / Linux:
-
-```bash
-bash ./setup.sh
-```
-
-Setup links `AGENTS.md` into `CODEX_HOME` (default `~/.codex`) and each top-level folder containing `SKILL.md` into `~/.agents/skills`, the [global skills directory Codex scans](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills). Skill folders are discovered automatically; rerun setup after adding one.
-
-Windows uses directory junctions for skills, so adding them needs no administrator privileges once the `AGENTS.md` link exists. macOS and Linux use symlinks.
-
-Existing files, directories, and links are kept, so setup is safe to rerun. To replace an existing installation with a live link, move it aside first. If migrating skills from `~/.codex/skills`, move aside old copies of the same skills to avoid duplicates. Keep the linked checkout in place; avoid linking to a temporary worktree.
-
-## Catch up and review changes
-
-| Request | Result |
-| --- | --- |
-| [`$catch-up`](catch-up/SKILL.md) | Recap the current thread, verify progress and recommend the next step. |
-| [`$council`](council/SKILL.md) | Have three independent reviewers check the current changes and verify their findings. |
-| `$council 9` | Check whether each reviewer scores the changes at least 9/10. |
-| `$council stack` | Review each PR against its base and check how the layers work together. |
-
-Both skills are read-only by default. Ask for fixes in the same message to have council verify the changes in one follow-up round. Use [`$resolve-pr-comments`](resolve-pr-comments/SKILL.md) to handle feedback on GitHub.
+Setup preserves existing files and links. Rerun it after adding a skill.
 
 ## Licenses
 
