@@ -1,0 +1,3 @@
+interface:
+  display_name: "Catch up"
+  short_description: "Recap the current task and recommend the next step"

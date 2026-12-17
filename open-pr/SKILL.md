@@ -35,11 +35,7 @@ license: MIT
 - If creation returns an uncertain result, check for the PR before retrying.
 - Confirm the published PR's base, head, and file list. Return its URL with a brief validation summary and any unresolved blockers.
 - Finish after opening unless further review, monitoring, or merging was requested.
-
-## Handling review
-
-- All comments left should be read and if relevant then the code changes should be pushed upstream.
-- When pushing changes or ignoring the comment, always make sure the comment is resolved once upstream has the changes.
+- If the user also asks to address GitHub feedback, follow [$resolve-pr-comments](../resolve-pr-comments/SKILL.md).
 
 ## Closing and merging
 
