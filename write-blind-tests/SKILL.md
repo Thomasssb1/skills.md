@@ -6,7 +6,14 @@ license: MIT
 
 # Write blind tests
 
-You handle any requested production changes. The model the user names for testing writes the tests independently. If the user leaves the choice open, use a fresh instance of your own model.
+You handle any requested production changes. An independent model writes tests from the public contract alone.
+
+## Choose the test writer
+
+- If the user names a model for testing, use that model.
+- Otherwise, choose the current model one tier below the implementing model. For GPT models, move one step along **Astra → Sol → Terra → Luna**. For other families, follow the provider's tier order. If you are using Luna or no lower tier is known, ask the user to choose a writer.
+
+Look up the chosen model in the host's catalog and pass its ID explicitly when starting the writer. If it is unavailable, ask the user for an alternative. Never silently reuse the implementing model or skip a tier.
 
 ## Define the contract
 
@@ -19,8 +26,6 @@ Before coding, turn the request, public documentation and project conventions in
 Exclude source, diffs, implementation plans, private helpers, raw logs and expected values derived from running the code. Keep the same boundary in follow-ups.
 
 ## Start the writer
-
-Look up the requested model in the host's model catalog. If it is unavailable, report that and leave the blind tests pending until the user chooses an alternative.
 
 Start one writer in a fresh context without inherited conversation or project files. Prefer a tool-free session. A separate worktree still contains source. Send only the brief and the following instructions.
 
