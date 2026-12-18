@@ -27,9 +27,11 @@ Exclude source, diffs, implementation plans, private helpers, raw logs and expec
 
 ## Start the writer
 
-Start one writer in a fresh context without inherited conversation or project files. Prefer a tool-free session. A separate worktree still contains source. Send only the brief and the following instructions.
+Read [$writing-tests](../writing-tests/SKILL.md) before starting the writer. If the sibling file is missing, look for the installed skill. Copy its instructions into the writer's first prompt, omitting checks that require source or diffs. If you cannot find the skill, say so and continue with the blind test brief.
 
-> Write focused tests using only this contract. Do not use tools, inspect the repository, run code or ask another agent. Test observable behavior through the public API. Return the proposed test files as text with their paths and flag any assumptions.
+Start one writer in a fresh context without inherited conversation or project files. Prefer a tool-free session. A separate worktree still contains source. Send only the contract, the applicable test-writing guidance and these instructions.
+
+> Use the supplied test-writing guidance to write and review focused tests. Derive expected behavior solely from the contract. Do not use tools, inspect the repository, run code or ask another agent. Test observable behavior through the public API. Return the proposed test files as text with their paths and flag any assumptions.
 
 If the writer sees the implementation, discard that proposal and restart in a clean context. If you cannot keep the work blind, say so.
 
@@ -41,6 +43,6 @@ Start the writer before editing production code.
 - If the user asks for tests first, review and run them before implementing. Confirm they fail for the expected reason where feasible.
 - For tests-only requests, leave production code untouched and report any bugs the tests reveal.
 
-Review the proposal locally before applying or running it. Use [$writing-tests](../writing-tests/SKILL.md) when available. Keep tests that catch distinct, plausible regressions and resolve disputed assertions against the contract.
+Review the proposal locally before applying or running it. Use the full `$writing-tests` skill when available. Check any production diff for uncovered behavior and resolve disputed assertions against the contract.
 
 Apply the accepted tests and run them against the current implementation. Distinguish setup errors from assertion failures. Fix in-scope implementation bugs and rerun the tests. Never weaken a valid assertion to make it pass. Report which model wrote the tests, what you verified and any unresolved gaps.
