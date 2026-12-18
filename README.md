@@ -11,6 +11,7 @@
 | [`$open-pr`](open-pr/SKILL.md) | Commit and push the current changes, then open or update a pull request. |
 | [`$resolve-pr-comments`](resolve-pr-comments/SKILL.md) | Request or await Codex review, address feedback and resolve GitHub threads. |
 | [`$unslop`](unslop/SKILL.md) | Cut filler and formulaic phrasing while preserving the writer's voice. |
+| [`$write-blind-tests`](write-blind-tests/SKILL.md) | Write tests from the public contract alone using the next lower model tier by default. To choose a writer, try `Implement a linked list. Use DeepSeek V4.1 Flash to write blind tests.` |
 | [`$writing-tests`](writing-tests/SKILL.md) | Check that tests prove the intended behavior and flag missing or redundant coverage. |
 
 ## Installation
