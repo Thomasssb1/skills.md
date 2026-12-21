@@ -15,7 +15,7 @@ license: MIT
 
 ## Write the description
 
-- Use the documentation skill. Follow the repository's PR template when present. Otherwise, use a short overview and a validation line.
+- Use the documentation skill. Do not use em dashes in PR titles or descriptions. Follow the repository's PR template when present. Otherwise, use a short overview and a validation line.
 - Keep the title short. In one or two sentences, explain what changed and why it matters. Skip implementation details, lists of edge cases, and step-by-step instructions. Call out any breaking change or action the reader needs to take.
 - Keep the overview visible. When a PR introduces several rules or features, name each in a short bullet and say what it does.
 - Put examples and supporting details in a `<details>` block labelled **Details**, collapsed by default. Omit the block when there's nothing to add. Keep validation, the featured image, and any artifact link visible.
@@ -93,7 +93,9 @@ return score(3)
 
 </details>
 
-**Validation** — Unit tests passed. Verified both warnings on sample code.
+## Validation
+
+Unit tests passed. Verified both warnings on sample code.
 ````
 
 ## Share screenshots, videos, and reports
