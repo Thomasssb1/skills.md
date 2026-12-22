@@ -43,12 +43,23 @@ On small screens, reservations stack in a single column.
 
 ## Publish the walkthrough
 
-For the example above, feature the dashboard in `body.md` and attach all five files to the artifact.
+Install the [CLI extension](https://github.com/github/gh-pr-artifact#markdown-attachments) if needed with `gh extension install github/gh-pr-artifact`. Reference each image and video in the Markdown report and pass each file with `--attach`. The extension replaces local paths with GitHub attachment URLs.
+
+For this example, include `![Booking dashboard](./dashboard.png)` in `body.md`. Publish all five files, then look up the walkthrough URL.
 
 ```sh
 gh pr-artifact publish "$pr_url" --name ui-walkthrough --body-file report.md \
   --attach ./dashboard.png --attach ./create-booking.mp4 --attach ./reschedule-booking.mp4 \
   --attach ./cancellation.png --attach ./mobile.png
-# Add a link to the published walkthrough in body.md before updating the PR.
+gh pr-artifact list "$pr_url" --json number,url --jq '.[] | [.number, .url] | @tsv'
+```
+
+Match the artifact number from `publish` to its URL. Add the link to `body.md` before updating the PR.
+
+```sh
 gh pr edit "$pr_url" --body-file body.md --attach ./dashboard.png
 ```
+
+Reuse the artifact name for updates. After a push, verify that the evidence still applies before republishing it for the new head commit.
+
+Publish HTML reports directly with `gh pr-artifact publish "$pr_url" report.html`. Summarize unsupported files in the Markdown report.

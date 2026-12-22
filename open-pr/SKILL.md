@@ -15,14 +15,13 @@ license: MIT
 
 ## Write the description
 
-- Use the documentation skill. Do not use em dashes in PR titles or descriptions. Follow the repository's PR template when present. Otherwise, use a short overview and a validation line.
-- Keep the title short. In one or two sentences, explain what changed and why it matters. Skip implementation details, lists of edge cases, and step-by-step instructions. Call out any breaking change or action the reader needs to take.
-- Keep the overview visible. When a PR introduces several rules or features, name each in a short bullet and say what it does.
-- Put examples and supporting details in a `<details>` block labelled **Details**, collapsed by default. Omit the block when there's nothing to add. Keep validation, the featured image, and any artifact link visible.
-- Add a brief example per item when useful. Put longer walkthroughs in PR Artifacts.
-- For each lint or code validation rule, include two short, language-tagged code blocks under **Details**, labelled **❌ Flagged** and **✅ Allowed**. Use the same example with the smallest change that clears the warning. Base the pair on tests or documentation where possible.
-- Aim for one line of validation. Group related checks by outcome and flag failures or meaningful gaps. Omit routine commands, test counts, and run-by-run details.
-- Use `--body-file` for multiline descriptions so Markdown and newlines are preserved.
+- Use the documentation skill and follow the repository's PR template when present. Keep the title short. Avoid em dashes in titles and descriptions.
+- Write for a reviewer who hasn't seen the conversation. Explain what changed and why in one or two sentences. Highlight breaking changes and required actions. Skip implementation details, edge cases and step-by-step instructions.
+- For multiple features or rules, give each a short bullet naming it and explaining its purpose.
+- Put brief examples and supporting details in a collapsed `<details>` block labelled **Details**. Omit empty blocks. Keep the overview, validation, featured image and artifact links visible.
+- For each lint or code validation rule, include two short, language-tagged code blocks under **Details**, labelled **❌ Flagged** and **✅ Allowed**. Prefer examples from tests or documentation. Change only what clears the warning.
+- Aim for one validation line. Group checks by outcome and flag failures or meaningful gaps. Skip routine commands, test counts and rerun history.
+- Use `--body-file` for multiline descriptions.
 
 For example, a PR adding two lint rules could read like this.
 
@@ -100,19 +99,12 @@ Unit tests passed. Verified both warnings on sample code.
 
 ## Share screenshots, videos, and reports
 
-- Always capture screenshots for frontend changes. You can also record short videos to demonstrate interactions, animations, or multi-step flows.
-- If images are available, attach **only the image that best shows the change** to the PR body with `gh pr create --attach` or `gh pr edit --attach`.
-- Once the PR exists, publish all review files to [PR Artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts). Include the featured image even if it is the only file.
-- Reference each image and video in a Markdown report and pass each path with `--attach`. The [CLI extension](https://github.com/github/gh-pr-artifact#markdown-attachments) uploads the files to GitHub and replaces local paths with attachment URLs.
-- When the artifact includes videos or extra screenshots, link to it from the PR body and briefly describe what reviewers can watch or see there. Keep those files in the artifact.
-- Summarize unsupported file types in the report. Publish HTML reports directly with `gh pr-artifact publish "$pr_url" report.html`.
-- Keep review files in temporary or ignored paths. Never commit them on any branch or use repository blob links unless the user explicitly requests Git tracking.
-
-### Publish the walkthrough
-
-Adapt the [PR artifact template](references/artifact-template.md) to the user flows being reviewed. It includes a sample Markdown report and the matching upload commands.
-
-Install the extension if needed with `gh extension install github/gh-pr-artifact`. Reuse the artifact name when updating it. If `--attach` is unavailable, update `gh` or report the limitation. If artifact publishing fails, report the missing files and keep the body to one image at most.
+- Always capture screenshots for frontend changes. Use short videos when they help explain interactions, animations or multi-step flows.
+- If images are available, attach only the best one to the PR body with `gh pr create --attach` or `gh pr edit --attach`.
+- Once the PR exists, publish longer walkthroughs and all review files to [PR Artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts). Include the featured image even if it's the only file.
+- Follow the [walkthrough template](references/artifact-template.md) to publish or update a report. If it contains more than the featured image, link it from the PR body and say what it shows.
+- If `--attach` is unavailable, update `gh` or report the limitation. Report failed uploads and keep the body to one image at most.
+- Keep review files temporary or ignored. Never commit them or use repository blob links unless the user explicitly requests Git tracking.
 
 ## Publish and hand back
 
