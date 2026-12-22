@@ -15,25 +15,103 @@ license: MIT
 
 ## Write the description
 
-- Follow the repository's PR template. Otherwise, use a brief summary and validation results.
-- Lead with the concrete problem and resulting behavior. Describe the final change for a reviewer who has not seen the conversation.
-- Use the documentation skill to keep the text concise and readable.
-- Keep the title and description concise. Include technical details, limitations, and screenshots when useful for review. For example, frontend changes should always have screenshots attached.
-- Use `--body-file` for multiline descriptions so Markdown and newlines are preserved.
+- Use the documentation skill and follow the repository's PR template when present. Keep the title short. Avoid em dashes in titles and descriptions.
+- Write for a reviewer who hasn't seen the conversation. Explain what changed and why in one or two sentences. Highlight breaking changes and required actions. Skip implementation details, edge cases and step-by-step instructions.
+- For multiple features or rules, give each a short bullet naming it and explaining its purpose.
+- Put brief examples and supporting details in a collapsed `<details>` block labelled **Details**. Omit empty blocks. Keep the overview, validation, featured image and artifact links visible.
+- For each lint or code validation rule, include two short, language-tagged code blocks under **Details**, labelled **❌ Flagged** and **✅ Allowed**. Prefer examples from tests or documentation. Change only what clears the warning.
+- Aim for one validation line. Group checks by outcome and flag failures or meaningful gaps. Skip routine commands, test counts and rerun history.
+- Use `--body-file` for multiline descriptions.
 
-## Attach screenshots and videos
+For example, a PR adding two lint rules could read like this.
 
-- Keep review media in temporary or ignored paths. Never commit it on any branch or use repository blob links unless the user explicitly requests Git tracking.
-- Upload requested media with `gh --attach`, for example:
-  `gh pr edit <number> --body-file <body.md> --attach <file>`
-- If `--attach` is unavailable, update `gh` or report the limitation. Do not work around it by committing the media.
+````markdown
+Two new warnings make it easier to follow function calls.
+
+- `require-callee-before-caller` flags calls to helpers defined later in the same block.
+- `no-redundant-wrappers` flags local functions that only forward arguments unchanged.
+
+<details>
+<summary>Details</summary>
+
+### `require-callee-before-caller`
+
+**❌ Flagged**
+
+```luau
+local Hud = {}
+
+function Hud:Start()
+    self:_bind()
+end
+
+function Hud:_bind()
+    print("Binding controls")
+end
+```
+
+**✅ Allowed**
+
+```luau
+local Hud = {}
+
+function Hud:_bind()
+    print("Binding controls")
+end
+
+function Hud:Start()
+    self:_bind()
+end
+```
+
+### `no-redundant-wrappers`
+
+**❌ Flagged**
+
+```luau
+local function score(hits)
+    return hits * 10
+end
+
+local function points(hits)
+    return score(hits)
+end
+
+return points(3)
+```
+
+**✅ Allowed**
+
+```luau
+local function score(hits)
+    return hits * 10
+end
+
+return score(3)
+```
+
+</details>
+
+## Validation
+
+Unit tests passed. Verified both warnings on sample code.
+````
+
+## Share screenshots, videos, and reports
+
+- Always capture screenshots for frontend changes. Use short videos when they help explain interactions, animations or multi-step flows.
+- If images are available, attach only the best one to the PR body with `gh pr create --attach` or `gh pr edit --attach`.
+- Once the PR exists, publish longer walkthroughs and all review files to [PR Artifacts](https://docs.github.com/en/pull-requests/reference/pull-request-artifacts). Include the featured image even if it's the only file.
+- Follow the [walkthrough template](references/artifact-template.md) to publish or update a report. If it contains more than the featured image, link it from the PR body and say what it shows.
+- If `--attach` is unavailable, update `gh` or report the limitation. Report failed uploads and keep the body to one image at most.
+- Keep review files temporary or ignored. Never commit them or use repository blob links unless the user explicitly requests Git tracking.
 
 ## Publish and hand back
 
 - Check whether the source branch already has an open PR. Update the existing PR when it covers the same work.
 - Push to the intended remote and open the PR against the verified base.
 - If creation returns an uncertain result, check for the PR before retrying.
-- Confirm the published PR's base, head, and file list. Return its URL with a brief validation summary and any unresolved blockers.
+- Confirm the published PR's base, head, and file list. Verify any attachments in the body and the Artifacts tab. Return the PR URL with a brief validation summary and any unresolved blockers.
 - Finish after opening unless further review, monitoring, or merging was requested.
 - If the user also asks to address GitHub feedback, follow [$resolve-pr-comments](../resolve-pr-comments/SKILL.md).
 
